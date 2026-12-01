@@ -63,29 +63,30 @@ public class BankingSystem {
                             System.out.print("Deposit Amount: ");
                                 double depositAmount = sc.nextDouble();
                             deposit(depositAmount);
-                            break;
                         } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
                             sc.nextLine();
                         }
+                        break;
                     case 3:
                         try {
                             System.out.print("Withdraw Amount: ");
                                 double withdrawAmount = sc.nextDouble();
                             withdraw(withdrawAmount);
-                            break;
                         } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
                             sc.nextLine();
                         }
+                        break;
                     case 4:
                         System.out.println("Thank you for banking!");
                         break;
                     default:
                         System.out.println("Invalid choice. Please select 1 to 4.");
                 }
-            } catch (IllegalArgumentException e) {
-                System.out.println("Transaction failed: " + e.getMessage());
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid Choice, Please Input a Number from 1 - 4");
+                sc.nextLine();
             } catch (Exception e) {
                 System.out.println("An unexpected error occurred: " + e.getMessage());
             }

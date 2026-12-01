@@ -25,7 +25,7 @@ public class BankingSystem {
             System.out.println("Withdrawal successful!");
             System.out.printf("New Balance: %.2f php%n", balance);
         } else if (withdrawAmount <= 0) {
-            System.out.println("Invalid Value to Deposit");
+            System.out.println("Invalid Value to Withdraw");
         } else {
             System.out.println("Insufficient balance.");
         }
@@ -49,8 +49,8 @@ public class BankingSystem {
         System.out.println("3. Withdraw");
         System.out.println("4. Exit");
 
-        try {
-            do {
+         do {
+            try {
                 System.out.print("Enter choice: ");
                 choice = sc.nextInt();
         
@@ -66,6 +66,7 @@ public class BankingSystem {
                             break;
                         } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
+                            sc.nextLine();
                         }
                     case 3:
                         try {
@@ -75,6 +76,7 @@ public class BankingSystem {
                             break;
                         } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
+                            sc.nextLine();
                         }
                     case 4:
                         System.out.println("Thank you for banking!");
@@ -82,11 +84,13 @@ public class BankingSystem {
                     default:
                         System.out.println("Invalid choice. Please select 1 to 4.");
                 }
-            } while (choice != 4);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Transaction failed: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("An unexpected error occurred: " + e.getMessage());
-        }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Transaction failed: " + e.getMessage());
+            } catch (Exception e) {
+                System.out.println("An unexpected error occurred: " + e.getMessage());
+            }
+        } while (choice != 4);
+
+        sc.close();
     }
 }

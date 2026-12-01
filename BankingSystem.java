@@ -30,9 +30,11 @@ public class BankingSystem {
     }
 
     public static void display() {
-
-        System.out.println("Account Name: " + accountName);
-        System.out.println("Balance: " + balance);
+        System.out.println(getFormattedAccountDetails());
+    }
+    
+    public String getFormattedAccountDetails() {
+        return String.format("Account Name: %s%nBalance: $%.2f php", accountName, balance);
     }
 
     public static void main(String[] args) {

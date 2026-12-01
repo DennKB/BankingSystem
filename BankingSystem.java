@@ -1,3 +1,4 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class BankingSystem {
@@ -40,6 +41,7 @@ public class BankingSystem {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int choice = 0;
 
         System.out.println("\n===== BANKING SYSTEM =====");
         System.out.println("1. Display Account");
@@ -50,7 +52,7 @@ public class BankingSystem {
         try {
             do {
                 System.out.print("Enter choice: ");
-                int choice = sc.nextInt();
+                choice = sc.nextInt();
         
                 switch (choice) {
                     case 1:

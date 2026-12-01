@@ -45,15 +45,15 @@ public class BankingSystem {
             do {
                 switch (choice) {
                     case 1:
-                        account.displayAccount();
+                        displayAccount();
                         break;
                     case 2:
                         double depositAmount = readValidDouble(sc, "Enter amount: ");
-                        account.deposit(depositAmount);
+                        deposit(depositAmount);
                         break;
                     case 3:
                         double withdrawAmount = readValidDouble(sc, "Enter amount: ");
-                        account.withdraw(withdrawAmount);
+                        withdraw(withdrawAmount);
                         break;
                     case 4:
                         System.out.println("Thank you for banking!");
@@ -62,10 +62,10 @@ public class BankingSystem {
                         System.out.println("Invalid choice. Please select 1 to 4.");
                 }
             } while (choice != 4);
-            
         } catch (IllegalArgumentException e) {
             System.out.println("Transaction failed: " + e.getMessage());
         } catch (Exception e) {
             System.out.println("An unexpected error occurred: " + e.getMessage());
         }
+    }
 }

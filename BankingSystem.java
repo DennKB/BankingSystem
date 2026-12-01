@@ -1,3 +1,4 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class BankingSystem {
@@ -12,7 +13,7 @@ public class BankingSystem {
             balance = balance + depositAmount;
     
             System.out.println("Deposit successful!");
-            System.out.printf("New Balance: %.2f php", balance);
+            System.out.printf("New Balance: %.2f php%n", balance);
         }
     }
 
@@ -22,9 +23,9 @@ public class BankingSystem {
             balance = balance - withdrawAmount;
 
             System.out.println("Withdrawal successful!");
-            System.out.printf("New Balance: %.2f php", balance);
-        } else if (withdrawAmount == 0) {
-            System.out.println("Unable to Withdraw 0");
+            System.out.printf("New Balance: %.2f php%n", balance);
+        } else if (withdrawAmount <= 0) {
+            System.out.println("Invalid Value to Withdraw");
         } else {
             System.out.println("Insufficient balance.");
         }
@@ -34,26 +35,48 @@ public class BankingSystem {
         System.out.println(getFormattedAccountDetails());
     }
     
-    public String getFormattedAccountDetails() {
-        return String.format("Account Name: %s%nBalance: $%.2f php", accountName, balance);
+    public static String getFormattedAccountDetails() {
+        return String.format("Account Name: %s%nBalance: %.2f php%n", accountName, balance);
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int choice = 0;
 
-        try {
+        System.out.println("\n===== BANKING SYSTEM =====");
+        System.out.println("1. Display Account");
+        System.out.println("2. Deposit");
+        System.out.println("3. Withdraw");
+        System.out.println("4. Exit");
+
+         do {
+            try {
+                System.out.print("Enter choice: ");
+                choice = sc.nextInt();
+        
                 switch (choice) {
                     case 1:
-                        account.displayAccount();
+                        display();
                         break;
                     case 2:
-                        double depositAmount = readValidDouble(sc, "Enter amount: ");
-                        account.deposit(depositAmount);
+                        try {
+                            System.out.print("Deposit Amount: ");
+                                double depositAmount = sc.nextDouble();
+                            deposit(depositAmount);
+                        } catch (InputMismatchException  e) {
+                            System.out.println("Please Input a Valid Value");
+                            sc.nextLine();
+                        }
                         break;
                     case 3:
-                        double withdrawAmount = readValidDouble(sc, "Enter amount: ");
-                        account.withdraw(withdrawAmount);
+                        try {
+                            System.out.print("Withdraw Amount: ");
+                                double withdrawAmount = sc.nextDouble();
+                            withdraw(withdrawAmount);
+                        } catch (InputMismatchException  e) {
+                            System.out.println("Please Input a Valid Value");
+                            sc.nextLine();
+                        }
                         break;
                     case 4:
                         System.out.println("Thank you for banking!");
@@ -61,9 +84,14 @@ public class BankingSystem {
                     default:
                         System.out.println("Invalid choice. Please select 1 to 4.");
                 }
-            } catch (IllegalArgumentException e) {
-                System.out.println("Transaction failed: " + e.getMessage());
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid Choice, Please Input a Number from 1 - 4");
+                sc.nextLine();
             } catch (Exception e) {
                 System.out.println("An unexpected error occurred: " + e.getMessage());
             }
+        } while (choice != 4);
+
+        sc.close();
+    }
 }

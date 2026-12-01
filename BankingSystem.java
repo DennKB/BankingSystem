@@ -34,27 +34,46 @@ public class BankingSystem {
         System.out.println(getFormattedAccountDetails());
     }
     
-    public String getFormattedAccountDetails() {
+    public static String getFormattedAccountDetails() {
         return String.format("Account Name: %s%nBalance: %.2f php%n", accountName, balance);
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
+        System.out.println("\n===== BANKING SYSTEM =====");
+        System.out.println("1. Display Account");
+        System.out.println("2. Deposit");
+        System.out.println("3. Withdraw");
+        System.out.println("4. Exit");
+        
+        System.out.print("Enter choice: ");
             int choice = sc.nextInt();
+        
         try {
             do {
                 switch (choice) {
                     case 1:
-                        displayAccount();
+                        display();
                         break;
                     case 2:
-                        double depositAmount = readValidDouble(sc, "Enter amount: ");
-                        deposit(depositAmount);
-                        break;
+                        try {
+                            System.out.print("Deposit Amount: ");
+                                double depositAmount = sc.nextDouble();
+                            deposit(depositAmount);
+                            break;
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Please Input a Valid Value");
+                        }
                     case 3:
-                        double withdrawAmount = readValidDouble(sc, "Enter amount: ");
-                        withdraw(withdrawAmount);
-                        break;
+                        try {
+                            System.out.print("Deposit Amount: ");
+                                double withdrawAmount = sc.nextDouble();
+                            withdraw(withdrawAmount);
+                            break;
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("Please Input a Valid Value");
+                        }
                     case 4:
                         System.out.println("Thank you for banking!");
                         break;

@@ -23,8 +23,8 @@ public class BankingSystem {
 
             System.out.println("Withdrawal successful!");
             System.out.printf("New Balance: %.2f php%n", balance);
-        } else if (withdrawAmount == 0) {
-            System.out.println("Unable to Withdraw 0");
+        } else if (withdrawAmount <= 0) {
+            System.out.println("Invalid Value to Deposit");
         } else {
             System.out.println("Insufficient balance.");
         }
@@ -46,12 +46,12 @@ public class BankingSystem {
         System.out.println("2. Deposit");
         System.out.println("3. Withdraw");
         System.out.println("4. Exit");
-        
-        System.out.print("Enter choice: ");
-            int choice = sc.nextInt();
-        
+
         try {
             do {
+                System.out.print("Enter choice: ");
+                int choice = sc.nextInt();
+        
                 switch (choice) {
                     case 1:
                         display();
@@ -62,16 +62,16 @@ public class BankingSystem {
                                 double depositAmount = sc.nextDouble();
                             deposit(depositAmount);
                             break;
-                        } catch (IllegalArgumentException e) {
+                        } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
                         }
                     case 3:
                         try {
-                            System.out.print("Deposit Amount: ");
+                            System.out.print("Withdraw Amount: ");
                                 double withdrawAmount = sc.nextDouble();
                             withdraw(withdrawAmount);
                             break;
-                        } catch (IllegalArgumentException e) {
+                        } catch (InputMismatchException  e) {
                             System.out.println("Please Input a Valid Value");
                         }
                     case 4:

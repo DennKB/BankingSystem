@@ -12,7 +12,7 @@ public class BankingSystem {
             balance = balance + depositAmount;
     
             System.out.println("Deposit successful!");
-            System.out.println("New Balance: " + balance);
+            System.out.printf("New Balance: %.2f php", balance);
         }
     }
 
@@ -22,7 +22,7 @@ public class BankingSystem {
             balance = balance - withdrawAmount;
 
             System.out.println("Withdrawal successful!");
-            System.out.println("New Balance: " + balance);
+            System.out.printf("New Balance: %.2f php", balance);
         } else if (withdrawAmount == 0) {
             System.out.println("Unable to Withdraw 0");
         } else {

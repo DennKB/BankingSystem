@@ -2,26 +2,29 @@ import java.util.Scanner;
 
 public class BankingSystem {
 
-    static String accountName = "John";
-    static double balance = 1000;
+    private static String accountName = "John";
+    private static double balance = 1000;
 
-    public static void deposit(double a) {
-
-        balance = balance + a;
-
-        System.out.println("Deposit successful!");
-        System.out.println("New Balance: " + balance);
+    public static void deposit(double depositAmount) {
+        if (depositAmount <= 0) { // added check for whether 0 or a negative number is deposited
+            System.out.println ("Invalid Amount to Deposit");
+        } else {
+            balance = balance + depositAmount;
+    
+            System.out.println("Deposit successful!");
+            System.out.printf("New Balance: %.2f php", balance);
+        }
     }
 
-    public static void withdraw(double a) {
+    public static void withdraw(double withdrawAmount) {
 
-        if (a <= balance) {
-
-            balance = balance - a;
+        if (withdrawAmount <= balance && withdrawAmount > 0) { // added check for zero and negative amount to be withdrawn
+            balance = balance - withdrawAmount;
 
             System.out.println("Withdrawal successful!");
-            System.out.println("New Balance: " + balance);
-
+            System.out.printf("New Balance: %.2f php", balance);
+        } else if (withdrawAmount == 0) {
+            System.out.println("Unable to Withdraw 0");
         } else {
             System.out.println("Insufficient balance.");
         }

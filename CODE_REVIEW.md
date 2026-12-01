@@ -46,23 +46,15 @@ Issue: Using double for monetary values can introduce floating-point rounding in
 
 Recommendation: Use java.math.BigDecimal for currency representation and format outputs consistently (e.g., %.2f).
 
-**7. Maintainability & Object-Oriented Design (Overuse of static)**
+**7. Maintainability & Object-Oriented Design**
 
-Location: Entire BankingSystem class (Lines 3–21)
+Location: Variable Declaration (Lines 5 & 6)
 
-Issue: All state (accountName, balance) and behavior (deposit, withdraw, display) are declared static. This restricts the application to a single hardcoded account and prevents instantiating multiple bank accounts.
+Issue: Variables balance and accountName can be directly modified by classes in the same package.
 
-Recommendation: Separate the domain logic into a BankAccount class with instance variables and instance methods, keeping BankingSystem focused on the CLI interface.
+Recommendation: Change access modifier of balance and accountName from protected to private to prevent direct outside modifications.
 
-**8. Security (Hardcoded Sensitive Data & Missing Authentication)**
-
-Location: static String accountName = "John"; and main menu (Lines 3, 25–45)
-
-Issue: Account credentials/details are hardcoded directly in the source code, and there is no PIN, password, or account number verification before allowing balance inquiries or withdrawals.
-
-Recommendation: Avoid hardcoding user data and implement a basic authentication check (e.g., PIN verification) before granting access to account operations.
-
-**9. Code Formatting & Organization (Whitespace & Control Flow)**
+**8. Code Formatting & Organization (Whitespace & Control Flow)**
 
 Location: Entire file (Lines 1–47)
 
@@ -70,7 +62,7 @@ Issue: There are no blank lines separating fields, methods, and logical blocks i
 
 Recommendation: Add consistent blank lines between methods/sections, refactor the menu logic into a switch statement, and close the Scanner resource (scanner.close()) before exiting.
 
-**10. Maintainability & Code Duplication (Repeated User Prompt Logic)**
+**9. Maintainability & Code Duplication (Repeated User Prompt Logic)**
 
 Location: main(String[] args) (Lines 34–36 and Lines 38–40)
 
@@ -78,7 +70,7 @@ Issue: The prompt "Enter amount: " and sc.nextDouble() input reading are duplica
 
 Recommendation: Extract a helper method such as readTransactionAmount(Scanner scanner) to handle prompting and validating numeric input in one place.
 
-**11. Testing (Lack of Unit Tests & Un-testable Architecture)**
+**10. Testing (Lack of Unit Tests & Un-testable Architecture)**
 
 Location: Project structure & BankingSystem.java
 
@@ -86,7 +78,7 @@ Issue: There are no automated unit tests (e.g., JUnit) verifying deposit, withdr
 
 Recommendation: Decouple calculation logic from console printing so methods return status/values that can be verified via unit tests covering normal, boundary, and error cases.
 
-**12. Software Reliability (Unformatted Currency Output)**
+**11. Software Reliability (Unformatted Currency Output)**
 
 Location: deposit(), withdraw(), and display() (Lines 8, 13, 20)
 

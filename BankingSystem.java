@@ -6,7 +6,9 @@ public class BankingSystem {
     static double balance = 1000;
 
     public static void deposit(double a) {
-
+        if (a <= 0) {
+            
+        }
         balance = balance + a;
 
         System.out.println("Deposit successful!");
